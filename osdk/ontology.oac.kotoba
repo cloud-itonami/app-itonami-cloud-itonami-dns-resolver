@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-dns-resolver
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.clouditonamidnsresolver.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-dns-resolver")
+  (:iri-base "https://itonami.cloud/ns/cloud-itonami-dns-resolver#")
+
+  (class :cloud-itonami-dns-resolver/DomainListSource
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-dns-resolver/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-dns-resolver/sourceId)
+    (:required [:cloud-itonami-dns-resolver/sourceId :cloud-itonami-dns-resolver/sourceName :cloud-itonami-dns-resolver/sourceUrl :cloud-itonami-dns-resolver/domainCount :cloud-itonami-dns-resolver/retrievedAt :cloud-itonami-dns-resolver/isActive])
+    (:invariant "A DomainListSource must have a valid sourceUrl and a positive domainCount before it can be used as input for a ResolutionTick.")
+    (:meaning "governs"))
+
+  (class :cloud-itonami-dns-resolver/ResolutionTick
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-dns-resolver/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-dns-resolver/tickId)
+    (:required [:cloud-itonami-dns-resolver/tickId :cloud-itonami-dns-resolver/startedAt :cloud-itonami-dns-resolver/completedAt :cloud-itonami-dns-resolver/domainsProcessed :cloud-itonami-dns-resolver/domainsResolved :cloud-itonami-dns-resolver/domainsFailed :cloud-itonami-dns-resolver/status :cloud-itonami-dns-resolver/sourceId :cloud-itonami-dns-resolver/policyId])
+    (:invariant "A ResolutionTick cannot transition to 'completed' status unless g7GatePassed is true and all associated LedgerEntries have been written.")
+    (:meaning "governs"))
+
+  (class :cloud-itonami-dns-resolver/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-dns-resolver/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-dns-resolver/entryId)
+    (:required [:cloud-itonami-dns-resolver/entryId :cloud-itonami-dns-resolver/domainName :cloud-itonami-dns-resolver/resolvedAt :cloud-itonami-dns-resolver/resolutionResult :cloud-itonami-dns-resolver/responseCode :cloud-itonami-dns-resolver/ledgerFilePath :cloud-itonami-dns-resolver/isGitAnnexPointer :cloud-itonami-dns-resolver/tickId :cloud-itonami-dns-resolver/syncId])
+    (:invariant "A LedgerEntry must have a non-null domainName and resolvedAt timestamp; entries with isGitAnnexPointer=true are excluded from direct content")
+    (:meaning "governs"))
+
+  (class :cloud-itonami-dns-resolver/IcebergTable
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-dns-resolver/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-dns-resolver/tableId)
+    (:required [:cloud-itonami-dns-resolver/tableId :cloud-itonami-dns-resolver/tableName :cloud-itonami-dns-resolver/catalogLocation :cloud-itonami-dns-resolver/recordCount :cloud-itonami-dns-resolver/lastUpdated :cloud-itonami-dns-resolver/schemaVersion :cloud-itonami-dns-resolver/entryId])
+    (:invariant "An IcebergTable must reside in Cloudflare R2 Data Catalog and maintain a monotonically increasing schemaVersion across sync operations.")
+    (:meaning "governs"))
+
+  (class :cloud-itonami-dns-resolver/G7GatePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-dns-resolver/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-dns-resolver/policyId)
+    (:required [:cloud-itonami-dns-resolver/policyId :cloud-itonami-dns-resolver/policyName :cloud-itonami-dns-resolver/allowedCountries :cloud-itonami-dns-resolver/blockedTldPatterns :cloud-itonami-dns-resolver/enforcedSince :cloud-itonami-dns-resolver/isActive])
+    (:invariant "A G7GatePolicy must define at least one allowed country code; an inactive policy blocks all ResolutionTicks from proceeding.")
+    (:meaning "governs"))
+
+  (class :cloud-itonami-dns-resolver/SyncOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-dns-resolver/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-dns-resolver/syncId)
+    (:required [:cloud-itonami-dns-resolver/syncId :cloud-itonami-dns-resolver/startedAt :cloud-itonami-dns-resolver/completedAt :cloud-itonami-dns-resolver/filesExported :cloud-itonami-dns-resolver/recordsSynced :cloud-itonami-dns-resolver/status])
+    (:invariant "A SyncOperation cannot complete unless all referenced LedgerEntries have been successfully exported and recordsSynced equals the sum of expo")
+    (:meaning "governs"))
+
+  (relation :cloud-itonami-dns-resolver/sourceFeedsTick
+    (:from :cloud-itonami-dns-resolver/DomainListSource)
+    (:to :cloud-itonami-dns-resolver/ResolutionTick)
+    (:foreign-key :cloud-itonami-dns-resolver/sourceId))
+
+  (relation :cloud-itonami-dns-resolver/tickProducesEntry
+    (:from :cloud-itonami-dns-resolver/ResolutionTick)
+    (:to :cloud-itonami-dns-resolver/LedgerEntry)
+    (:foreign-key :cloud-itonami-dns-resolver/tickId))
+
+  (relation :cloud-itonami-dns-resolver/entryLandsInTable
+    (:from :cloud-itonami-dns-resolver/LedgerEntry)
+    (:to :cloud-itonami-dns-resolver/IcebergTable)
+    (:foreign-key :cloud-itonami-dns-resolver/entryId))
+
+  (relation :cloud-itonami-dns-resolver/policyGatesTick
+    (:from :cloud-itonami-dns-resolver/G7GatePolicy)
+    (:to :cloud-itonami-dns-resolver/ResolutionTick)
+    (:foreign-key :cloud-itonami-dns-resolver/policyId))
+
+  (relation :cloud-itonami-dns-resolver/syncExportsEntries
+    (:from :cloud-itonami-dns-resolver/SyncOperation)
+    (:to :cloud-itonami-dns-resolver/LedgerEntry)
+    (:foreign-key :cloud-itonami-dns-resolver/syncId))
+
+  (action :cloud-itonami-dns-resolver/initiate-resolution-tick
+    (:target :cloud-itonami-dns-resolver/ResolutionTick)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new DNS resolution tick against the configured domain list source, applying G7 gate policy checks before processing."))
+
+  (action :cloud-itonami-dns-resolver/complete-resolution-tick
+    (:target :cloud-itonami-dns-resolver/ResolutionTick)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a resolution tick as completed, recording final counts of processed, resolved, and failed domains."))
+
+  (action :cloud-itonami-dns-resolver/refresh-domain-list-source
+    (:target :cloud-itonami-dns-resolver/DomainListSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-fetch the domain list from its canonical source URL and update the domain count and retrieval timestamp."))
+
+  (action :cloud-itonami-dns-resolver/execute-sync-operation
+    (:target :cloud-itonami-dns-resolver/SyncOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the export-and-sync pipeline to transfer ledger entries to the Cloudflare R2 Iceberg table."))
+
+  (action :cloud-itonami-dns-resolver/update-gate-policy
+    (:target :cloud-itonami-dns-resolver/G7GatePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modify the allowed countries, blocked TLD patterns, or active status of a G7 gate policy."))
+
+)

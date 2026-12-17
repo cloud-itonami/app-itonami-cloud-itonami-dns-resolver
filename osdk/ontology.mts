@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,332 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-dns-resolver under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objDomainListSource = defineObject({
-  apiName: "DomainListSource",
-  displayName: "Domain List Source",
-  pluralDisplayName: "Domain List Sources",
-  description: "A public domain list used as input for DNS resolution, such as Tranco's daily top-1M or Common Crawl's hyperlink web-graph domain list.",
-  primaryKeyPropertyApiName: "sourceId",
-  titlePropertyApiName: "sourceId",
+export const objDnsResolverSchemeEntry = defineObject({
+  apiName: "DnsResolverSchemeEntry",
+  displayName: "DNS-RESOLVER Scheme Entry",
+  pluralDisplayName: "DNS-RESOLVER Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (DNS-RESOLVER).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sourceId: str(),
-    sourceName: str(),
-    sourceUrl: str(),
-    domainCount: int(),
-    retrievedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objResolutionTick = defineObject({
-  apiName: "ResolutionTick",
-  displayName: "Resolution Tick",
-  pluralDisplayName: "Resolution Ticks",
-  description: "A single execution of the DNS resolution pipeline against a domain list source, producing ledger entries and Iceberg table updates.",
-  primaryKeyPropertyApiName: "tickId",
-  titlePropertyApiName: "tickId",
+export const objDnsResolverConceptNode = defineObject({
+  apiName: "DnsResolverConceptNode",
+  displayName: "DNS-RESOLVER Concept Node",
+  pluralDisplayName: "DNS-RESOLVER Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    tickId: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    domainsProcessed: int(),
-    domainsResolved: int(),
-    domainsFailed: int(),
-    status: str(),
-    sourceId: str(),
-    policyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objLedgerEntry = defineObject({
-  apiName: "LedgerEntry",
-  displayName: "Ledger Entry",
-  pluralDisplayName: "Ledger Entrys",
-  description: "An immutable EDN ledger record capturing the outcome of resolving a single domain during a resolution tick.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
+export const objDnsResolverCrosswalkEdge = defineObject({
+  apiName: "DnsResolverCrosswalkEdge",
+  displayName: "DNS-RESOLVER Crosswalk Edge",
+  pluralDisplayName: "DNS-RESOLVER Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting DNS-RESOLVER concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryId: str(),
-    domainName: str(),
-    resolvedAt: ts(),
-    resolutionResult: str(),
-    responseCode: str(),
-    ledgerFilePath: str(),
-    isGitAnnexPointer: bool(),
-    tickId: str(),
-    syncId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objIcebergTable = defineObject({
-  apiName: "IcebergTable",
-  displayName: "Iceberg Table",
-  pluralDisplayName: "Iceberg Tables",
-  description: "An Apache Iceberg table in Cloudflare R2 Data Catalog where resolved DNS data is landed.",
-  primaryKeyPropertyApiName: "tableId",
-  titlePropertyApiName: "tableId",
+export const objDnsResolverReceipt = defineObject({
+  apiName: "DnsResolverReceipt",
+  displayName: "DNS-RESOLVER Yataverse Receipt",
+  pluralDisplayName: "DNS-RESOLVER Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for DNS-RESOLVER.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    tableId: str(),
-    tableName: str(),
-    catalogLocation: str(),
-    recordCount: int(),
-    lastUpdated: ts(),
-    schemaVersion: int(),
-    entryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objG7GatePolicy = defineObject({
-  apiName: "G7GatePolicy",
-  displayName: "G7 Gate Policy",
-  pluralDisplayName: "G7 Gate Policys",
-  description: "A policy definition governing which domains are eligible for resolution based on G7 country alignment and legal constraints.",
-  primaryKeyPropertyApiName: "policyId",
-  titlePropertyApiName: "policyId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    policyId: str(),
-    policyName: str(),
-    allowedCountries: str(),
-    blockedTldPatterns: str(),
-    enforcedSince: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSyncOperation = defineObject({
-  apiName: "SyncOperation",
-  displayName: "Sync Operation",
-  pluralDisplayName: "Sync Operations",
-  description: "An export-and-sync operation that transfers resolved DNS data from local ledger files to the Cloudflare R2 Iceberg table.",
-  primaryKeyPropertyApiName: "syncId",
-  titlePropertyApiName: "syncId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    syncId: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    filesExported: int(),
-    recordsSynced: int(),
-    status: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSourceFeedsTick = defineLink({
-  apiName: "sourceFeedsTick",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objDomainListSource,
+    object: objDnsResolverSchemeEntry,
     metadata: {
-      apiName: "source",
-      displayName: "source",
-      pluralDisplayName: "source",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objResolutionTick,
+    object: objDnsResolverConceptNode,
     metadata: {
-      apiName: "ticks",
-      displayName: "ticks",
-      pluralDisplayName: "ticks",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sourceId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkTickProducesEntry = defineLink({
-  apiName: "tickProducesEntry",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objResolutionTick,
+    object: objDnsResolverConceptNode,
     metadata: {
-      apiName: "tick",
-      displayName: "tick",
-      pluralDisplayName: "tick",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLedgerEntry,
+    object: objDnsResolverCrosswalkEdge,
     metadata: {
-      apiName: "entries",
-      displayName: "entries",
-      pluralDisplayName: "entries",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "tickId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkEntryLandsInTable = defineLink({
-  apiName: "entryLandsInTable",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objLedgerEntry,
+    object: objDnsResolverSchemeEntry,
     metadata: {
-      apiName: "table",
-      displayName: "table",
-      pluralDisplayName: "table",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIcebergTable,
+    object: objDnsResolverReceipt,
     metadata: {
-      apiName: "entries",
-      displayName: "entries",
-      pluralDisplayName: "entries",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entryId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkPolicyGatesTick = defineLink({
-  apiName: "policyGatesTick",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "dnsResolverToRepositoryAnchor",
   one: {
-    object: objG7GatePolicy,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "policy",
-      displayName: "policy",
-      pluralDisplayName: "policy",
+      apiName: "dnsResolverGovernedRecords",
+      displayName: "dnsResolverGovernedRecords",
+      pluralDisplayName: "dnsResolverGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objResolutionTick,
+    object: objDnsResolverSchemeEntry,
     metadata: {
-      apiName: "gatedTicks",
-      displayName: "gatedTicks",
-      pluralDisplayName: "gatedTicks",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "policyId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSyncExportsEntries = defineLink({
-  apiName: "syncExportsEntries",
+export const linkToCanonicalParent = defineLink({
+  apiName: "dnsResolverToCanonicalParent",
   one: {
-    object: objSyncOperation,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "sync",
-      displayName: "sync",
-      pluralDisplayName: "sync",
+      apiName: "dnsResolverSchemeItems",
+      displayName: "dnsResolverSchemeItems",
+      pluralDisplayName: "dnsResolverSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLedgerEntry,
+    object: objDnsResolverSchemeEntry,
     metadata: {
-      apiName: "exportedEntries",
-      displayName: "exportedEntries",
-      pluralDisplayName: "exportedEntries",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "syncId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionInitiateResolutionTick = defineCreateObjectAction({
-  objectType: objResolutionTick,
-  apiName: "initiate-resolution-tick",
-  displayName: "Initiate Resolution Tick",
-  description: "Start a new DNS resolution tick against the configured domain list source, applying G7 gate policy checks before processing.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objDnsResolverSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm DNS-RESOLVER scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    tickId: reqStr(),
-    startedAt: reqTs(),
-    completedAt: reqTs(),
-    domainsProcessed: reqInt(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -365,17 +363,17 @@ export const actionInitiateResolutionTick = defineCreateObjectAction({
   },
 });
 
-export const actionCompleteResolutionTick = defineCreateObjectAction({
-  objectType: objResolutionTick,
-  apiName: "complete-resolution-tick",
-  displayName: "Complete Resolution Tick",
-  description: "Mark a resolution tick as completed, recording final counts of processed, resolved, and failed domains.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objDnsResolverConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a DNS-RESOLVER concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    tickId: reqStr(),
-    startedAt: reqTs(),
-    completedAt: reqTs(),
-    domainsProcessed: reqInt(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,55 +382,17 @@ export const actionCompleteResolutionTick = defineCreateObjectAction({
   },
 });
 
-export const actionRefreshDomainListSource = defineCreateObjectAction({
-  objectType: objDomainListSource,
-  apiName: "refresh-domain-list-source",
-  displayName: "Refresh Domain List Source",
-  description: "Re-fetch the domain list from its canonical source URL and update the domain count and retrieval timestamp.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objDnsResolverCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from DNS-RESOLVER.",
   status: "active",
   parameterConfiguration: {
-    sourceId: reqStr(),
-    sourceName: reqStr(),
-    sourceUrl: reqStr(),
-    domainCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionExecuteSyncOperation = defineCreateObjectAction({
-  objectType: objSyncOperation,
-  apiName: "execute-sync-operation",
-  displayName: "Execute Sync Operation",
-  description: "Run the export-and-sync pipeline to transfer ledger entries to the Cloudflare R2 Iceberg table.",
-  status: "active",
-  parameterConfiguration: {
-    syncId: reqStr(),
-    startedAt: reqTs(),
-    completedAt: reqTs(),
-    filesExported: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateGatePolicy = defineCreateObjectAction({
-  objectType: objG7GatePolicy,
-  apiName: "update-gate-policy",
-  displayName: "Update Gate Policy",
-  description: "Modify the allowed countries, blocked TLD patterns, or active status of a G7 gate policy.",
-  status: "active",
-  parameterConfiguration: {
-    policyId: reqStr(),
-    policyName: reqStr(),
-    allowedCountries: reqStr(),
-    blockedTldPatterns: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

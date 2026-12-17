@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DomainListSource } from './DomainListSource.js';
-import type { LedgerEntry } from './LedgerEntry.js';
-import type { G7GatePolicy } from './G7GatePolicy.js';
+import type { DnsResolverSchemeEntry } from './DnsResolverSchemeEntry.js';
+import type { DnsResolverCrosswalkEdge } from './DnsResolverCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,61 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ResolutionTick {
+export namespace DnsResolverConceptNode {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'domainsFailed'
-    | 'domainsProcessed'
-    | 'domainsResolved'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'policyId'
-    | 'sourceId'
-    | 'startedAt'
-    | 'status'
-    | 'tickId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatedTicks: $SingleLinkAccessor<G7GatePolicy>;
-    readonly tick: LedgerEntry.ObjectSet;
-    readonly ticks: $SingleLinkAccessor<DomainListSource>;
+    readonly crosswalkEdges: DnsResolverCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<DnsResolverSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalLabel'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainsFailed'
-     */
-    readonly domainsFailed: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainsProcessed'
-     */
-    readonly domainsProcessed: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainsResolved'
-     */
-    readonly domainsResolved: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -93,33 +91,33 @@ export namespace ResolutionTick {
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TickId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tickId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,35 +133,35 @@ export namespace ResolutionTick {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ResolutionTick, ResolutionTick.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<DnsResolverConceptNode, DnsResolverConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResolutionTick.Props = keyof ResolutionTick.Props,
-  > = $Osdk.Instance<ResolutionTick, OPTIONS, K>;
+    K extends keyof DnsResolverConceptNode.Props = keyof DnsResolverConceptNode.Props,
+  > = $Osdk.Instance<DnsResolverConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResolutionTick.Props = keyof ResolutionTick.Props,
+    K extends keyof DnsResolverConceptNode.Props = keyof DnsResolverConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ResolutionTick extends $ObjectTypeDefinition {
+export interface DnsResolverConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ResolutionTick';
-  primaryKeyApiName: 'tickId';
+  apiName: 'DnsResolverConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ResolutionTick.ObjectSet;
-    props: ResolutionTick.Props;
-    linksType: ResolutionTick.Links;
-    strictProps: ResolutionTick.StrictProps;
-    requiredProps: 'tickId';
-    apiName: 'ResolutionTick';
-    description: 'A single execution of the DNS resolution pipeline against a domain list source, producing ledger entries and Iceberg table updates.';
-    displayName: 'Resolution Tick';
+    objectSet: DnsResolverConceptNode.ObjectSet;
+    props: DnsResolverConceptNode.Props;
+    linksType: DnsResolverConceptNode.Links;
+    strictProps: DnsResolverConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'DnsResolverConceptNode';
+    description: 'Deterministic classification node implementing oac.ContentAddressedArtifact.';
+    displayName: 'DNS-RESOLVER Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,50 +169,49 @@ export interface ResolutionTick extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatedTicks: $ObjectMetadata.Link<G7GatePolicy, false>;
-      tick: $ObjectMetadata.Link<LedgerEntry, true>;
-      ticks: $ObjectMetadata.Link<DomainListSource, false>;
+      crosswalkEdges: $ObjectMetadata.Link<DnsResolverCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<DnsResolverSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tickId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalLabel'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainsFailed'
-       */
-      domainsFailed: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainsProcessed'
-       */
-      domainsProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainsResolved'
-       */
-      domainsResolved: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,33 +233,33 @@ export interface ResolutionTick extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'HierarchyDepth'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'ParentConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TickId'
+       *   display name: 'SchemeEntryId'
        */
-      tickId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +273,21 @@ export interface ResolutionTick extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ResolutionTick';
+    rid: 'ri.DnsResolverConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'tickId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ResolutionTick = {
+export const DnsResolverConceptNode = {
   type: 'object',
-  apiName: 'ResolutionTick',
+  apiName: 'DnsResolverConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tickId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ResolutionTick',
+    rid: 'ri.DnsResolverConceptNode',
   },
-} satisfies ResolutionTick & { internalDoNotUseMetadata: { rid: string } } as ResolutionTick;
+} satisfies DnsResolverConceptNode & { internalDoNotUseMetadata: { rid: string } } as DnsResolverConceptNode;

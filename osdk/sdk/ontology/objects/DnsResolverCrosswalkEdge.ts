@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LedgerEntry } from './LedgerEntry.js';
+import type { DnsResolverConceptNode } from './DnsResolverConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IcebergTable {
+export namespace DnsResolverCrosswalkEdge {
   export type PropertyKeys =
-    | 'catalogLocation'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'recordCount'
-    | 'schemaVersion'
-    | 'tableId'
-    | 'tableName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly entries: $SingleLinkAccessor<LedgerEntry>;
+    readonly sourceConcept: $SingleLinkAccessor<DnsResolverConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogLocation'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogLocation: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace IcebergTable {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace IcebergTable {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'MappingRelation'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly schemaVersion: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TableId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tableId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TableName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly tableName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace IcebergTable {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IcebergTable, IcebergTable.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<DnsResolverCrosswalkEdge, DnsResolverCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IcebergTable.Props = keyof IcebergTable.Props,
-  > = $Osdk.Instance<IcebergTable, OPTIONS, K>;
+    K extends keyof DnsResolverCrosswalkEdge.Props = keyof DnsResolverCrosswalkEdge.Props,
+  > = $Osdk.Instance<DnsResolverCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IcebergTable.Props = keyof IcebergTable.Props,
+    K extends keyof DnsResolverCrosswalkEdge.Props = keyof DnsResolverCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IcebergTable extends $ObjectTypeDefinition {
+export interface DnsResolverCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IcebergTable';
-  primaryKeyApiName: 'tableId';
+  apiName: 'DnsResolverCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IcebergTable.ObjectSet;
-    props: IcebergTable.Props;
-    linksType: IcebergTable.Links;
-    strictProps: IcebergTable.StrictProps;
-    requiredProps: 'tableId';
-    apiName: 'IcebergTable';
-    description: 'An Apache Iceberg table in Cloudflare R2 Data Catalog where resolved DNS data is landed.';
-    displayName: 'Iceberg Table';
+    objectSet: DnsResolverCrosswalkEdge.ObjectSet;
+    props: DnsResolverCrosswalkEdge.Props;
+    linksType: DnsResolverCrosswalkEdge.Links;
+    strictProps: DnsResolverCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'DnsResolverCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting DNS-RESOLVER concepts to external registries.';
+    displayName: 'DNS-RESOLVER Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface IcebergTable extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entries: $ObjectMetadata.Link<LedgerEntry, false>;
+      sourceConcept: $ObjectMetadata.Link<DnsResolverConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tableId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogLocation'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface IcebergTable extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EgressPermitted'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface IcebergTable extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'MappingRelation'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordCount'
+       *   display name: 'OntologyVerificationState'
        */
-      recordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      schemaVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TableId'
+       *   display name: 'TargetConceptCode'
        */
-      tableId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TableName'
+       *   display name: 'TargetSchemeCode'
        */
-      tableName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface IcebergTable extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.IcebergTable';
+    rid: 'ri.DnsResolverCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'tableId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IcebergTable = {
+export const DnsResolverCrosswalkEdge = {
   type: 'object',
-  apiName: 'IcebergTable',
+  apiName: 'DnsResolverCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tableId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IcebergTable',
+    rid: 'ri.DnsResolverCrosswalkEdge',
   },
-} satisfies IcebergTable & { internalDoNotUseMetadata: { rid: string } } as IcebergTable;
+} satisfies DnsResolverCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as DnsResolverCrosswalkEdge;

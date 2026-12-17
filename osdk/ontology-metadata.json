@@ -1,22 +1,40 @@
 {
   "actionTypes": {
-    "complete-resolution-tick": {
-      "apiName": "complete-resolution-tick",
-      "description": "Mark a resolution tick as completed, recording final counts of processed, resolved, and failed domains.",
-      "displayName": "Complete Resolution Tick",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm DNS-RESOLVER scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "ResolutionTick",
+          "objectTypeApiName": "DnsResolverSchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalParentScheme": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
           "required": true,
           "typeClasses": []
         },
@@ -27,33 +45,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "domainsFailed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsFailed",
-          "required": false,
-          "typeClasses": []
-        },
-        "domainsProcessed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsProcessed",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainsResolved": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsResolved",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -127,48 +118,48 @@
             }
           }
         },
-        "policyId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourceId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "startedAt": {
+        "revisionLabel": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": false,
-          "typeClasses": []
-        },
-        "tickId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TickId",
+          "displayName": "SchemeEntryId",
           "required": true,
           "typeClasses": []
         },
@@ -191,27 +182,36 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.complete-resolution-tick",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "execute-sync-operation": {
-      "apiName": "execute-sync-operation",
-      "description": "Run the export-and-sync pipeline to transfer ledger entries to the Cloudflare R2 Iceberg table.",
-      "displayName": "Execute Sync Operation",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from DNS-RESOLVER.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "SyncOperation",
+          "objectTypeApiName": "DnsResolverCrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -220,6 +220,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crosswalkEdgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrosswalkEdgeId",
           "required": true,
           "typeClasses": []
         },
@@ -259,15 +268,6 @@
             }
           }
         },
-        "filesExported": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FilesExported",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -303,39 +303,48 @@
             }
           }
         },
-        "recordsSynced": {
+        "mappingRelation": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecordsSynced",
-          "required": false,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
+          "displayName": "MappingRelation",
           "required": true,
           "typeClasses": []
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "syncId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SyncId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
           "required": true,
           "typeClasses": []
         },
@@ -358,26 +367,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.execute-sync-operation",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "initiate-resolution-tick": {
-      "apiName": "initiate-resolution-tick",
-      "description": "Start a new DNS resolution tick against the configured domain list source, applying G7 gate policy checks before processing.",
-      "displayName": "Initiate Resolution Tick",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a DNS-RESOLVER concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "ResolutionTick",
+          "objectTypeApiName": "DnsResolverConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalLabel": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "classificationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClassificationCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -387,200 +423,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainsFailed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsFailed",
-          "required": false,
-          "typeClasses": []
-        },
-        "domainsProcessed": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsProcessed",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainsResolved": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsResolved",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "policyId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PolicyId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceId",
-          "required": false,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": false,
-          "typeClasses": []
-        },
-        "tickId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TickId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.initiate-resolution-tick",
-      "status": "ACTIVE"
-    },
-    "refresh-domain-list-source": {
-      "apiName": "refresh-domain-list-source",
-      "description": "Re-fetch the domain list from its canonical source URL and update the domain count and retrieval timestamp.",
-      "displayName": "Refresh Domain List Source",
-      "operations": [
-        {
-          "objectTypeApiName": "DomainListSource",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainCount",
           "required": true,
           "typeClasses": []
         },
@@ -655,49 +497,49 @@
             }
           }
         },
-        "isActive": {
+        "hierarchyDepth": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "retrievedAt": {
+        "parentConceptCode": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RetrievedAt",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "sourceId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "sourceName": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceName",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceUrl",
-          "required": true,
+          "displayName": "SchemeEntryId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -719,290 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.refresh-domain-list-source",
-      "status": "ACTIVE"
-    },
-    "update-gate-policy": {
-      "apiName": "update-gate-policy",
-      "description": "Modify the allowed countries, blocked TLD patterns, or active status of a G7 gate policy.",
-      "displayName": "Update Gate Policy",
-      "operations": [
-        {
-          "objectTypeApiName": "G7GatePolicy",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "allowedCountries": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AllowedCountries",
-          "required": true,
-          "typeClasses": []
-        },
-        "blockedTldPatterns": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BlockedTldPatterns",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "enforcedSince": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EnforcedSince",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "policyId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PolicyId",
-          "required": true,
-          "typeClasses": []
-        },
-        "policyName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PolicyName",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.update-gate-policy",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-dns-resolver under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "DomainListSource": {
+    "DnsResolverConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1011,46 +678,91 @@
       },
       "linkTypes": [
         {
-          "apiName": "source",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.DnsResolverSchemeEntry.scheme-to-concept-nodes.DnsResolverConceptNode",
+          "objectTypeApiName": "DnsResolverSchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
           "cardinality": "MANY",
-          "displayName": "source",
-          "linkTypeRid": "ri.DomainListSource.source-feeds-tick.ResolutionTick",
-          "objectTypeApiName": "ResolutionTick",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.DnsResolverConceptNode.concept-to-crosswalk-edges.DnsResolverCrosswalkEdge",
+          "objectTypeApiName": "DnsResolverCrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "DomainListSource",
+        "apiName": "DnsResolverConceptNode",
         "datasources": [],
-        "description": "A public domain list used as input for DNS resolution, such as Tranco's daily top-1M or Common Crawl's hyperlink web-graph domain list.",
-        "displayName": "Domain List Source",
+        "description": "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+        "displayName": "DNS-RESOLVER Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sourceId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "createdAt": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.DomainListSource.createdAt",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.DnsResolverConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DomainCount",
-            "rid": "ri.DomainListSource.domainCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DnsResolverConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.DnsResolverConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.DnsResolverConceptNode.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DnsResolverConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1062,7 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.DomainListSource.egressPermitted",
+            "rid": "ri.DnsResolverConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1074,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.DomainListSource.executionMode",
+            "rid": "ri.DnsResolverConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1086,67 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.DomainListSource.governanceStatus",
+            "rid": "ri.DnsResolverConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "hierarchyDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsActive",
-            "rid": "ri.DomainListSource.isActive",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.DnsResolverConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retrievedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RetrievedAt",
-            "rid": "ri.DomainListSource.retrievedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceId",
-            "rid": "ri.DomainListSource.sourceId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DnsResolverConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceName": {
+          "parentConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceName",
-            "rid": "ri.DomainListSource.sourceName",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.DnsResolverConceptNode.parentConceptCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceUrl": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceUrl",
-            "rid": "ri.DomainListSource.sourceUrl",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DnsResolverConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.DnsResolverConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1158,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.DomainListSource.updatedAt",
+            "rid": "ri.DnsResolverConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1170,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.DomainListSource.validationDigest",
+            "rid": "ri.DnsResolverConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1178,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.DomainListSource",
+        "rid": "ri.DnsResolverConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "sourceId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "G7GatePolicy": {
+    "DnsResolverCrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1196,46 +908,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "policy",
-          "cardinality": "MANY",
-          "displayName": "policy",
-          "linkTypeRid": "ri.G7GatePolicy.policy-gates-tick.ResolutionTick",
-          "objectTypeApiName": "ResolutionTick",
+          "apiName": "sourceConcept",
+          "cardinality": "ONE",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.DnsResolverConceptNode.concept-to-crosswalk-edges.DnsResolverCrosswalkEdge",
+          "objectTypeApiName": "DnsResolverConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "G7GatePolicy",
+        "apiName": "DnsResolverCrosswalkEdge",
         "datasources": [],
-        "description": "A policy definition governing which domains are eligible for resolution based on G7 country alignment and legal constraints.",
-        "displayName": "G7 Gate Policy",
+        "description": "Deterministic typed crosswalk link connecting DNS-RESOLVER concepts to external registries.",
+        "displayName": "DNS-RESOLVER Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "policyId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "allowedCountries": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AllowedCountries",
-            "rid": "ri.G7GatePolicy.allowedCountries",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DnsResolverCrosswalkEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "blockedTldPatterns": {
+          "conceptNodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockedTldPatterns",
-            "rid": "ri.G7GatePolicy.blockedTldPatterns",
+            "displayName": "ConceptNodeId",
+            "rid": "ri.DnsResolverCrosswalkEdge.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1247,7 +960,19 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.G7GatePolicy.createdAt",
+            "rid": "ri.DnsResolverCrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.DnsResolverCrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1259,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.G7GatePolicy.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcedSince": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EnforcedSince",
-            "rid": "ri.G7GatePolicy.enforcedSince",
+            "rid": "ri.DnsResolverCrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1283,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.G7GatePolicy.executionMode",
+            "rid": "ri.DnsResolverCrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1295,43 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.G7GatePolicy.governanceStatus",
+            "rid": "ri.DnsResolverCrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.G7GatePolicy.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "policyId": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyId",
-            "rid": "ri.G7GatePolicy.policyId",
+            "displayName": "MappingRelation",
+            "rid": "ri.DnsResolverCrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyName",
-            "rid": "ri.G7GatePolicy.policyName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DnsResolverCrosswalkEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DnsResolverCrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.DnsResolverCrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.DnsResolverCrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1343,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.G7GatePolicy.updatedAt",
+            "rid": "ri.DnsResolverCrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1355,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.G7GatePolicy.validationDigest",
+            "rid": "ri.DnsResolverCrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1363,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.G7GatePolicy",
+        "rid": "ri.DnsResolverCrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "policyId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "IcebergTable": {
+    "DnsResolverReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1381,35 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "entries",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "entries",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.LedgerEntry.entry-lands-in-table.IcebergTable",
-          "objectTypeApiName": "LedgerEntry",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.DnsResolverSchemeEntry.scheme-to-receipts.DnsResolverReceipt",
+          "objectTypeApiName": "DnsResolverSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "IcebergTable",
+        "apiName": "DnsResolverReceipt",
         "datasources": [],
-        "description": "An Apache Iceberg table in Cloudflare R2 Data Catalog where resolved DNS data is landed.",
-        "displayName": "Iceberg Table",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for DNS-RESOLVER.",
+        "displayName": "DNS-RESOLVER Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "tableId",
+        "primaryKey": "receiptId",
         "properties": {
-          "catalogLocation": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogLocation",
-            "rid": "ri.IcebergTable.catalogLocation",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DnsResolverReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1421,7 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.IcebergTable.createdAt",
+            "rid": "ri.DnsResolverReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1433,19 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.IcebergTable.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.IcebergTable.entryId",
+            "rid": "ri.DnsResolverReceipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1457,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.IcebergTable.executionMode",
+            "rid": "ri.DnsResolverReceipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1469,67 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.IcebergTable.governanceStatus",
+            "rid": "ri.DnsResolverReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastUpdated",
-            "rid": "ri.IcebergTable.lastUpdated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RecordCount",
-            "rid": "ri.IcebergTable.recordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "schemaVersion": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SchemaVersion",
-            "rid": "ri.IcebergTable.schemaVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tableId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TableId",
-            "rid": "ri.IcebergTable.tableId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DnsResolverReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tableName": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TableName",
-            "rid": "ri.IcebergTable.tableName",
+            "displayName": "ReceiptId",
+            "rid": "ri.DnsResolverReceipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DnsResolverReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.DnsResolverReceipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.DnsResolverReceipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.DnsResolverReceipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1541,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.IcebergTable.updatedAt",
+            "rid": "ri.DnsResolverReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1553,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.IcebergTable.validationDigest",
+            "rid": "ri.DnsResolverReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.DnsResolverReceipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1561,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.IcebergTable",
+        "rid": "ri.DnsResolverReceipt",
         "status": "ACTIVE",
-        "titleProperty": "tableId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "LedgerEntry": {
+    "DnsResolverSchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1579,64 +1328,96 @@
       },
       "linkTypes": [
         {
-          "apiName": "entries",
-          "cardinality": "ONE",
-          "displayName": "entries",
-          "foreignKeyPropertyApiName": "tickId",
-          "linkTypeRid": "ri.ResolutionTick.tick-produces-entry.LedgerEntry",
-          "objectTypeApiName": "ResolutionTick",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "table",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "table",
-          "linkTypeRid": "ri.LedgerEntry.entry-lands-in-table.IcebergTable",
-          "objectTypeApiName": "IcebergTable",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.DnsResolverSchemeEntry.scheme-to-concept-nodes.DnsResolverConceptNode",
+          "objectTypeApiName": "DnsResolverConceptNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "exportedEntries",
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.DnsResolverSchemeEntry.scheme-to-receipts.DnsResolverReceipt",
+          "objectTypeApiName": "DnsResolverReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "exportedEntries",
-          "foreignKeyPropertyApiName": "syncId",
-          "linkTypeRid": "ri.SyncOperation.sync-exports-entries.LedgerEntry",
-          "objectTypeApiName": "SyncOperation",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dns-resolver-to-repository-anchor.DnsResolverSchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.dns-resolver-to-canonical-parent.DnsResolverSchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "LedgerEntry",
+        "apiName": "DnsResolverSchemeEntry",
         "datasources": [],
-        "description": "An immutable EDN ledger record capturing the outcome of resolving a single domain during a resolution tick.",
-        "displayName": "Ledger Entry",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (DNS-RESOLVER).",
+        "displayName": "DNS-RESOLVER Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "createdAt": {
+          "canonicalParentScheme": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.LedgerEntry.createdAt",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.DnsResolverSchemeEntry.canonicalParentScheme",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DomainName",
-            "rid": "ri.LedgerEntry.domainName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DnsResolverSchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.DnsResolverSchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DnsResolverSchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1648,19 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.LedgerEntry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.LedgerEntry.entryId",
+            "rid": "ri.DnsResolverSchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1672,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.LedgerEntry.executionMode",
+            "rid": "ri.DnsResolverSchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1684,91 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.LedgerEntry.governanceStatus",
+            "rid": "ri.DnsResolverSchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGitAnnexPointer": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsGitAnnexPointer",
-            "rid": "ri.LedgerEntry.isGitAnnexPointer",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ledgerFilePath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LedgerFilePath",
-            "rid": "ri.LedgerEntry.ledgerFilePath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DnsResolverSchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolutionResult": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResolutionResult",
-            "rid": "ri.LedgerEntry.resolutionResult",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DnsResolverSchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolvedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ResolvedAt",
-            "rid": "ri.LedgerEntry.resolvedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "responseCode": {
+          "revisionLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResponseCode",
-            "rid": "ri.LedgerEntry.responseCode",
+            "displayName": "RevisionLabel",
+            "rid": "ri.DnsResolverSchemeEntry.revisionLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "syncId": {
+          "schemeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SyncId",
-            "rid": "ri.LedgerEntry.syncId",
+            "displayName": "SchemeCode",
+            "rid": "ri.DnsResolverSchemeEntry.schemeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tickId": {
+          "schemeEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TickId",
-            "rid": "ri.LedgerEntry.tickId",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.DnsResolverSchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1780,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.LedgerEntry.updatedAt",
+            "rid": "ri.DnsResolverSchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1792,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.LedgerEntry.validationDigest",
+            "rid": "ri.DnsResolverSchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1800,238 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.LedgerEntry",
+        "rid": "ri.DnsResolverSchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ResolutionTick": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "ticks",
-          "cardinality": "ONE",
-          "displayName": "ticks",
-          "foreignKeyPropertyApiName": "sourceId",
-          "linkTypeRid": "ri.DomainListSource.source-feeds-tick.ResolutionTick",
-          "objectTypeApiName": "DomainListSource",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "tick",
+          "apiName": "dnsResolverGovernedRecords",
           "cardinality": "MANY",
-          "displayName": "tick",
-          "linkTypeRid": "ri.ResolutionTick.tick-produces-entry.LedgerEntry",
-          "objectTypeApiName": "LedgerEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gatedTicks",
-          "cardinality": "ONE",
-          "displayName": "gatedTicks",
-          "foreignKeyPropertyApiName": "policyId",
-          "linkTypeRid": "ri.G7GatePolicy.policy-gates-tick.ResolutionTick",
-          "objectTypeApiName": "G7GatePolicy",
+          "displayName": "dnsResolverGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dns-resolver-to-repository-anchor.DnsResolverSchemeEntry",
+          "objectTypeApiName": "DnsResolverSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ResolutionTick",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A single execution of the DNS resolution pipeline against a domain list source, producing ledger entries and Iceberg table updates.",
-        "displayName": "Resolution Tick",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "tickId",
+        "primaryKey": "repoId",
         "properties": {
-          "completedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CompletedAt",
-            "rid": "ri.ResolutionTick.completedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ResolutionTick.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainsFailed": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DomainsFailed",
-            "rid": "ri.ResolutionTick.domainsFailed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainsProcessed": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DomainsProcessed",
-            "rid": "ri.ResolutionTick.domainsProcessed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainsResolved": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DomainsResolved",
-            "rid": "ri.ResolutionTick.domainsResolved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ResolutionTick.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ResolutionTick.executionMode",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ResolutionTick.governanceStatus",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyId": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyId",
-            "rid": "ri.ResolutionTick.policyId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceId",
-            "rid": "ri.ResolutionTick.sourceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartedAt",
-            "rid": "ri.ResolutionTick.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.ResolutionTick.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tickId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TickId",
-            "rid": "ri.ResolutionTick.tickId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ResolutionTick.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ResolutionTick.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2039,184 +1614,56 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ResolutionTick",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "tickId"
+        "titleProperty": "repoId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SyncOperation": {
+    "oac.BunruiTaikeiScheme": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "sync",
+          "apiName": "dnsResolverSchemeItems",
           "cardinality": "MANY",
-          "displayName": "sync",
-          "linkTypeRid": "ri.SyncOperation.sync-exports-entries.LedgerEntry",
-          "objectTypeApiName": "LedgerEntry",
+          "displayName": "dnsResolverSchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.dns-resolver-to-canonical-parent.DnsResolverSchemeEntry",
+          "objectTypeApiName": "DnsResolverSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SyncOperation",
+        "apiName": "oac.BunruiTaikeiScheme",
         "datasources": [],
-        "description": "An export-and-sync operation that transfers resolved DNS data from local ledger files to the Cloudflare R2 Iceberg table.",
-        "displayName": "Sync Operation",
+        "displayName": "Bunrui Taikei Scheme",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "syncId",
+        "primaryKey": "schemeId",
         "properties": {
-          "completedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CompletedAt",
-            "rid": "ri.SyncOperation.completedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.SyncOperation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SyncOperation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "canonicalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.SyncOperation.executionMode",
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filesExported": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FilesExported",
-            "rid": "ri.SyncOperation.filesExported",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
+          "schemeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SyncOperation.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordsSynced": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RecordsSynced",
-            "rid": "ri.SyncOperation.recordsSynced",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartedAt",
-            "rid": "ri.SyncOperation.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.SyncOperation.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "syncId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SyncId",
-            "rid": "ri.SyncOperation.syncId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.SyncOperation.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.SyncOperation.validationDigest",
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
             "status": {
               "type": "active"
             },
@@ -2224,59 +1671,55 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SyncOperation",
+        "rid": "ri.oac.BunruiTaikeiScheme",
         "status": "ACTIVE",
-        "titleProperty": "syncId"
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiDnsResolver",
-    "description": "Bounded, G7-gated active DNS resolution against public domain lists (Tranco top-1M or Common Crawl web-graph) landing in Cloudflare R2 Data Catalog as Apache Iceberg tables.",
-    "displayName": "Itonami DNS Resolution Ontology",
+    "description": "DNS-RESOLVER: cloud-itonami-dns-resolver",
+    "displayName": "DNS-RESOLVER Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-dns-reso-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

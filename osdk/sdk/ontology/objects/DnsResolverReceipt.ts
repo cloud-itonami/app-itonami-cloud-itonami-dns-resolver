@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResolutionTick } from './ResolutionTick.js';
+import type { DnsResolverSchemeEntry } from './DnsResolverSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace G7GatePolicy {
+export namespace DnsResolverReceipt {
   export type PropertyKeys =
-    | 'allowedCountries'
-    | 'blockedTldPatterns'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcedSince'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'policyId'
-    | 'policyName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly policy: ResolutionTick.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<DnsResolverSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowedCountries'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allowedCountries: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockedTldPatterns'
-     */
-    readonly blockedTldPatterns: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace G7GatePolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcedSince'
-     */
-    readonly enforcedSince: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace G7GatePolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'ReceiptId'
      */
-    readonly policyId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace G7GatePolicy {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<G7GatePolicy, G7GatePolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<DnsResolverReceipt, DnsResolverReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof G7GatePolicy.Props = keyof G7GatePolicy.Props,
-  > = $Osdk.Instance<G7GatePolicy, OPTIONS, K>;
+    K extends keyof DnsResolverReceipt.Props = keyof DnsResolverReceipt.Props,
+  > = $Osdk.Instance<DnsResolverReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof G7GatePolicy.Props = keyof G7GatePolicy.Props,
+    K extends keyof DnsResolverReceipt.Props = keyof DnsResolverReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface G7GatePolicy extends $ObjectTypeDefinition {
+export interface DnsResolverReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'G7GatePolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'DnsResolverReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: G7GatePolicy.ObjectSet;
-    props: G7GatePolicy.Props;
-    linksType: G7GatePolicy.Links;
-    strictProps: G7GatePolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'G7GatePolicy';
-    description: 'A policy definition governing which domains are eligible for resolution based on G7 country alignment and legal constraints.';
-    displayName: 'G7 Gate Policy';
+    objectSet: DnsResolverReceipt.ObjectSet;
+    props: DnsResolverReceipt.Props;
+    linksType: DnsResolverReceipt.Links;
+    strictProps: DnsResolverReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'DnsResolverReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for DNS-RESOLVER.';
+    displayName: 'DNS-RESOLVER Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface G7GatePolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      policy: $ObjectMetadata.Link<ResolutionTick, true>;
+      schemeEntry: $ObjectMetadata.Link<DnsResolverSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllowedCountries'
+       *   display name: 'CanonicalTargetId'
        */
-      allowedCountries: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockedTldPatterns'
-       */
-      blockedTldPatterns: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface G7GatePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcedSince'
-       */
-      enforcedSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface G7GatePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'ReceiptId'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface G7GatePolicy extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.G7GatePolicy';
+    rid: 'ri.DnsResolverReceipt';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const G7GatePolicy = {
+export const DnsResolverReceipt = {
   type: 'object',
-  apiName: 'G7GatePolicy',
+  apiName: 'DnsResolverReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.G7GatePolicy',
+    rid: 'ri.DnsResolverReceipt',
   },
-} satisfies G7GatePolicy & { internalDoNotUseMetadata: { rid: string } } as G7GatePolicy;
+} satisfies DnsResolverReceipt & { internalDoNotUseMetadata: { rid: string } } as DnsResolverReceipt;
